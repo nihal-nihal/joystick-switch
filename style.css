@@ -1,9 +1,161 @@
-*{box-sizing:border-box}
-body{margin:0;background:#000;color:white;font:14px -apple-system,system-ui,sans-serif;height:100dvh;overflow:hidden;overscroll-behavior:none}
-main,canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
-canvas:active{cursor:grabbing}
-canvas:focus:not(:focus-visible){outline:none}
-header{position:fixed;right:16px;top:max(12px,env(safe-area-inset-top));z-index:5}
-h1,footer,#reset{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-button{background:#7773;backdrop-filter:blur(8px);border:none;color:inherit;font:inherit;padding:10px 16px;border-radius:32px;cursor:pointer}
-button[aria-pressed=true]{background:#73737370}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  height: 100dvh;
+  background: #f2f2f2;
+  overflow: hidden;
+}
+button {
+  padding: 0;
+  border: none;
+  background: none;
+}
+svg {
+  display: block;
+}
+.relative {
+  position: relative;
+}
+.absolute {
+  position: absolute;
+}
+.inset-0 {
+  inset: 0;
+}
+.size-full {
+  width: 100%;
+  height: 100%;
+}
+.size-11 {
+  width: 44px;
+  height: 44px;
+}
+.select-none {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.touch-none {
+  touch-action: none;
+}
+.touch-manipulation {
+  touch-action: manipulation;
+}
+.overflow-visible {
+  overflow: visible;
+}
+.pointer-events-none {
+  pointer-events: none;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.cursor-grab {
+  cursor: grab;
+}
+.rounded-full {
+  border-radius: 100%;
+}
+.sr-only {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 2px;
+  height: 2px;
+  overflow: hidden;
+}
+#device {
+  --size: min(74vw, 69vh, 340px);
+}
+#device.sk-smiley-display {
+  --size: min(70vw, 51vh, 278px);
+  transform: translateY(7%);
+}
+#device.sk-new-year-keyboard {
+  width: var(--size);
+  aspect-ratio: 400/362;
+  --size: min(94vw, 88vh, 420px);
+}
+.sk-joystick-switch {
+  --size: 256px;
+  --edge: #b4b4b4; /* keeps the white lid from melting into the page */
+  --slot: #4c4a4a;
+  --up: 0; /* 0 lever left, 1 lever up; set from JavaScript */
+  width: var(--size);
+  aspect-ratio: 1250 / 1350;
+}
+
+.sk-joystick-switch .float {
+  will-change: transform;
+}
+.sk-joystick-switch .edge {
+  stroke: var(--edge);
+}
+
+/* The case hovers, so its shadow is wide, faint and well below it */
+.sk-joystick-switch .ground {
+  inset: 82% 14% -10% 20%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(40 42 48 / 0.26),
+    rgb(40 42 48 / 0.1) 55%,
+    transparent
+  );
+  filter: blur(calc(var(--size) * 0.03));
+}
+
+/* An LED: on at once, off a little slower */
+.sk-joystick-switch .lamp {
+  opacity: 0;
+  transition: opacity 70ms ease-out;
+  will-change: opacity;
+}
+.sk-joystick-switch[data-lit] .lamp {
+  opacity: 1;
+  transition-duration: 30ms;
+}
+
+/* Shading that depends on which way the lever leans */
+.sk-joystick-switch :is(.dome-up, .disc-up, .slot, .collar, .sheen) {
+  opacity: var(--up);
+}
+.sk-joystick-switch :is(.dome-left, .steel-left, .glint) {
+  opacity: calc(1 - var(--up));
+}
+.sk-joystick-switch .stick-shade {
+  opacity: calc(1 - 2 * var(--up));
+} /* gone by halfway, before the foot leaves it */
+.sk-joystick-switch .slot {
+  fill: var(--slot);
+}
+
+.sk-joystick-switch button {
+  clip-path: polygon(
+    0 50%,
+    7% 32%,
+    20% 26%,
+    38% 14%,
+    40% 3%,
+    53% 0,
+    66% 3%,
+    68% 17%,
+    90% 27%,
+    100% 58%,
+    60% 100%,
+    52% 100%,
+    16% 81%,
+    0 56%
+  );
+}
+.sk-joystick-switch:has(button:focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  border-radius: 14%;
+  outline: 2px solid #1f1f1f;
+}
+
+body{background:linear-gradient(rgba(248,248,248,.25),rgba(248,248,248,.25)),url("./scene.jpg") center/cover no-repeat!important}
